@@ -32,7 +32,7 @@
     -# expected conversion ratio.
     -#---------------------------------------------------------------------------
     %li
-      - if @campaign.target_leads.to_i > 0 && @campaign.target_conversion.to_i > 0
+      - if @campaign.target_leads.to_i > 0 && @campaign.target_conversion.to_f > 0
         - opportunities = @campaign.target_leads * @campaign.target_conversion / 100
         %dt= opportunities.to_i
       - else
@@ -57,8 +57,7 @@
     -# and opportunities.
     -#---------------------------------------------------------------------------
     %li
-      - if @campaign.opportunities_count.to_i > 0 && @campaign.leads_count.to_i > 0
-        - conversion = @campaign.opportunities_count * 100 / @campaign.leads_count
+      - if (conversion = @campaign.conversion)
         %dt= number_to_percentage(conversion, precision: 1)
         %tt== #{t :conversion}: #{performance(conversion, @campaign.target_conversion)}
       - else
@@ -71,7 +70,7 @@
       %dt= @campaign.opportunities_count || t(:n_a)
       %tt
         #{t :opportunities}:
-        = performance(@campaign.opportunities_count, opportunities)
+        = performance(@campaign.opportunities_count, opportunities) if opportunities.to_i > 0
 
     -# Actual Revenue.
     -#---------------------------------------------------------------------------

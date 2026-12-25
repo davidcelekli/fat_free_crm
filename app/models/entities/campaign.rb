@@ -73,6 +73,12 @@ class Campaign < ActiveRecord::Base
     20
   end
 
+  # Percentage of leads that became opportunities, or nil when there is nothing to compare.
+  #----------------------------------------------------------------------------
+  def conversion
+    opportunities_count * 100.0 / leads_count if opportunities_count.to_i.positive? && leads_count.to_i.positive?
+  end
+
   # Attach given attachment to the campaign if it hasn't been attached already.
   #----------------------------------------------------------------------------
   def attach!(attachment)
